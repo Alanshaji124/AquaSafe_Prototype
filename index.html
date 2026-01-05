@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaSafe - SDG 6: Clean Water and Sanitation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #0277bd 0%, #01579b 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Water Quality Status Section */
+        .status-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-section h2 {
+            color: #0277bd;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .status-display {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .status-indicator {
+            flex: 1;
+            min-width: 250px;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .status-indicator.safe {
+            background: #c8e6c9;
+            border: 3px solid #4caf50;
+        }
+
+        .status-indicator.unsafe {
+            background: #ffcdd2;
+            border: 3px solid #f44336;
+        }
+
+        .status-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .status-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .status-description {
+            font-size: 1rem;
+            color: #555;
+        }
+
+        .toggle-btn {
+            padding: 12px 30px;
+            font-size: 1rem;
+            background: #0277bd;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-weight: bold;
+        }
+
+        .toggle-btn:hover {
+            background: #01579b;
+        }
+
+        /* Alert Section */
+        .alert-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .alert-section.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-box {
+            background: #ffebee;
+            border-left: 5px solid #f44336;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        .alert-box h3 {
+            color: #c62828;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-box ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .alert-box li {
+            margin-bottom: 8px;
+        }
+
+        /* Report Form Section */
+        .report-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .report-section h2 {
+            color: #0277bd;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #0277bd;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            padding: 12px 40px;
+            font-size: 1rem;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background: #388e3c;
+        }
+
+        .success-message {
+            background: #c8e6c9;
+            border-left: 5px solid #4caf50;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message p {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        /* Awareness Section */
+        .awareness-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .awareness-section h2 {
+            color: #0277bd;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .tip-card {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #0277bd;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .tip-card h3 {
+            color: #0277bd;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tip-card p {
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #0277bd 0%, #01579b 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        footer h3 {
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        footer p {
+            margin-bottom: 5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            header p {
+                font-size: 1rem;
+            }
+
+            .status-display {
+                flex-direction: column;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <h1>🌊 AquaSafe</h1>
+            <p>
+                <strong>SDG 6: Clean Water and Sanitation</strong><br>
+                Ensuring availability and sustainable management of water and sanitation for all. 
+                Access to safe water, sanitation, and hygiene is the most basic human need for health and well-being.
+            </p>
+        </header>
+
+        <!-- Water Quality Status Section -->
+        <section class="status-section">
+            <h2>Water Quality Status</h2>
+            <div class="status-display">
+                <div id="statusIndicator" class="status-indicator safe">
+                    <div class="status-icon">✓</div>
+                    <div class="status-text">SAFE</div>
+                    <div class="status-description">Water quality is within acceptable standards</div>
+                </div>
+                <button class="toggle-btn" onclick="toggleWaterStatus()">Toggle Water Status</button>
+            </div>
+        </section>
+
+        <!-- Alert Section -->
+        <section id="alertSection" class="alert-section">
+            <div class="alert-box">
+                <h3>⚠️ Water Safety Alert</h3>
+                <p><strong>Water is currently unsafe for consumption. Please take the following precautions:</strong></p>
+                <ul>
+                    <li>Do not drink water directly from the tap</li>
+                    <li>Boil water for at least 3 minutes before use</li>
+                    <li>Use bottled water for drinking and cooking</li>
+                    <li>Report any unusual color, taste, or odor</li>
+                    <li>Keep children and pets away from contaminated sources</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Report Form Section -->
+        <section class="report-section">
+            <h2>Report Sanitation Issues</h2>
+            <form id="reportForm">
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="location">Location *</label>
+                    <input type="text" id="location" name="location" required placeholder="Enter the location of the issue">
+                </div>
+                <div class="form-group">
+                    <label for="description">Issue Description *</label>
+                    <textarea id="description" name="description" required placeholder="Describe the sanitation or water quality issue in detail..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Submit Report</button>
+            </form>
+            <div id="successMessage" class="success-message">
+                <p>✓ Thank you! Your report has been submitted successfully. Our team will investigate the issue promptly.</p>
+            </div>
+        </section>
+
+        <!-- Awareness Section -->
+        <section class="awareness-section">
+            <h2>Hygiene & Sanitation Tips</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h3>💧 Save Water</h3>
+                    <p>Turn off taps while brushing teeth or washing dishes. Fix leaking faucets immediately to conserve precious water resources.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🧼 Wash Hands Regularly</h3>
+                    <p>Wash hands with soap and clean water for at least 20 seconds, especially before eating and after using the toilet.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🚰 Drink Safe Water</h3>
+                    <p>Always drink treated or boiled water. Store water in clean, covered containers to prevent contamination.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🚽 Proper Sanitation</h3>
+                    <p>Use proper toilet facilities and keep them clean. Never dispose of waste in open areas or water bodies.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>♻️ Avoid Water Pollution</h3>
+                    <p>Don't throw garbage, chemicals, or waste into rivers, lakes, or drains. Keep water sources clean for everyone.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>🏫 Educate Others</h3>
+                    <p>Share knowledge about water conservation and hygiene practices with family, friends, and community members.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <h3>Supporting SDG 6: Clean Water and Sanitation</h3>
+            <p>Together, we can ensure access to water and sanitation for all</p>
+            <p>&copy; 2026 AquaSafe Initiative | Making Water Safe for Everyone</p>
+        </footer>
+    </div>
+
+    <script>
+        let isWaterSafe = true;
+
+        // Toggle Water Quality Status
+        function toggleWaterStatus() {
+            const statusIndicator = document.getElementById('statusIndicator');
+            const alertSection = document.getElementById('alertSection');
+            
+            isWaterSafe = !isWaterSafe;
+            
+            if (isWaterSafe) {
+                // Water is SAFE
+                statusIndicator.className = 'status-indicator safe';
+                statusIndicator.innerHTML = `
+                    <div class="status-icon">✓</div>
+                    <div class="status-text">SAFE</div>
+                    <div class="status-description">Water quality is within acceptable standards</div>
+                `;
+                alertSection.classList.remove('show');
+            } else {
+                // Water is UNSAFE
+                statusIndicator.className = 'status-indicator unsafe';
+                statusIndicator.innerHTML = `
+                    <div class="status-icon">⚠️</div>
+                    <div class="status-text">UNSAFE</div>
+                    <div class="status-description">Water quality is below acceptable standards</div>
+                `;
+                alertSection.classList.add('show');
+            }
+        }
+
+        // Handle Form Submission
+        document.getElementById('reportForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const location = document.getElementById('location').value;
+            const description = document.getElementById('description').value;
+            
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+            
+            // Log the report (in real app, this would be sent to a server)
+            console.log('Report Submitted:', {
+                name: name,
+                location: location,
+                description: description,
+                timestamp: new Date().toISOString()
+            });
+            
+            // Reset form
+            this.reset();
+            
+            // Hide success message after 5 seconds
+            setTimeout(function() {
+                successMessage.classList.remove('show');
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
